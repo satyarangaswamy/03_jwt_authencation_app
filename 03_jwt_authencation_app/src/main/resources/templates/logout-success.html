@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout Successful</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page">
+    <section class="card center-card">
+        <h2>Logout Successful</h2>
+        <p class="helper">Your authenticated session has ended and secure auth cookies are cleared.</p>
+        <p class="helper">Redirecting to login in <span id="countdown">5</span> seconds...</p>
+        <a class="btn btn-primary" href="/login">Login again now</a>
+    </section>
+</main>
+
+<script>
+    (function () {
+        let remaining = 5;
+        const target = document.getElementById("countdown");
+        const timer = setInterval(function () {
+            remaining -= 1;
+            if (target) target.textContent = String(remaining);
+            if (remaining <= 0) {
+                clearInterval(timer);
+                window.location.href = "/login";
+            }
+        }, 1000);
+    })();
+</script>
+</body>
+</html>

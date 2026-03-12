@@ -1,0 +1,65 @@
+DROP TABLE IF EXISTS authorities;
+
+CREATE TABLE IF NOT EXISTS users (
+
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+username VARCHAR(50) UNIQUE NOT NULL,
+
+password VARCHAR(255) NOT NULL,
+
+enabled BOOLEAN DEFAULT TRUE
+
+);
+
+CREATE TABLE IF NOT EXISTS roles (
+
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+role_name VARCHAR(50) UNIQUE NOT NULL
+
+);
+
+CREATE TABLE IF NOT EXISTS user_roles (
+
+user_id BIGINT,
+
+role_id BIGINT,
+
+PRIMARY KEY(user_id,role_id),
+
+FOREIGN KEY(user_id) REFERENCES users(id),
+
+FOREIGN KEY(role_id) REFERENCES roles(id)
+
+);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+username VARCHAR(50),
+
+action VARCHAR(100),
+
+ip_address VARCHAR(50),
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+);
+
+
+CREATE TABLE IF NOT EXISTS refresh_tokens(
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+user_id BIGINT,
+token VARCHAR(500),
+expiry_date TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS token_blacklist(
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+token VARCHAR(500),
+expiry_date TIMESTAMP
+);
+
+-- Optional indexes can be managed separately via migrations.

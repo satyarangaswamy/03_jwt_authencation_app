@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: 03_jwt_authencation_app
+  datasource:
+    url: jdbc:mysql://localhost:3306/auth_basic_service
+    username: root
+    password: Rocky2019@@
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-change-me-1234567890}
+  access-token-expiration-ms: 900000

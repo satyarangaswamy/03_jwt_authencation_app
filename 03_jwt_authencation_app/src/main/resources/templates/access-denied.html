@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page">
+    <header class="topbar">
+        <div class="brand">JWT Auth Portal</div>
+        <nav class="nav">
+            <a class="btn btn-ghost" href="/login">Login</a>
+            <a class="btn btn-ghost" href="/home">Home</a>
+        </nav>
+    </header>
+
+    <section class="card">
+        <h2>Access Denied</h2>
+        <p class="helper">Your current role cannot access this route. Login with an ADMIN user to open admin routes.</p>
+        <a class="btn btn-primary" href="/home">Go to Home</a>
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page">
+
+    <header class="topbar">
+        <div class="brand">JWT Auth Portal</div>
+        <nav class="nav">
+            <a class="btn btn-ghost" href="/home">Home</a>
+            <a class="btn btn-ghost" href="/admin">Admin</a>
+            <a class="btn btn-ghost" href="/access-denied">Denied</a>
+            <form action="/logout" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="btn btn-danger" type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <section class="card">
+        <h2>Admin Page</h2>
+        <p class="helper">Accessible only for ROLE_ADMIN users.</p>
+        <p>Welcome to the admin-only area.</p>
+    </section>
+</main>
+</body>
+</html>
